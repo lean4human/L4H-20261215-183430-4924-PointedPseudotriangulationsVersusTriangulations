@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "bd1a7a7d26a72d1a67c65150b74ee75e12804f5a4da6a7f65e167bbe112aec5a",
-      "source": {
-        "revision": "90ff334e8fec5f059f3a239724c778ab917ed9ab",
-        "path": "README.md",
-        "sha256": "23d6556224486ef9017d2e4e0a1f8e274580efe7e7416c1f79eadc7afbfbb88a",
-        "authors": [
-          "Dana Randall",
-          "Günter Rote",
-          "Francisco Santos",
-          "Jack Snoeyink"
-        ],
-        "locator": "Problem 40, Statement, opening question",
-        "prior_credit": "Dana Randall, Günter Rote, Francisco Santos and Jack Snoeyink studied these counts. Snoeyink posed the comparison at the Canadian Conference on Computational Geometry in 2001."
-      },
       "reading": {
         "en": {
           "statement": "For each finite planar point set in general position, is the number of pointed pseudotriangulations at least the number of triangulations on that same set?",
@@ -38,7 +23,46 @@
           "title": "尖伪三角剖分与三角剖分的数量比较",
           "value": "两种计数在完全相同的点集上进行，包含一般位置下任意多个内部点的排列。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "With fewer than three vertices both maximal graphs are unique and all the points are extreme. For a convex polygon every noncrossing graph is pointed. Any point inside the hull prevents the whole configuration from being in convex position.",
+        "correspondence": {
+          "conclusion": "The cardinality of ordinary triangulations is bounded above by that of pointed pseudotriangulations.",
+          "correspondence": "Maximal plane graphs triangulate the original point set. Maximal plane graphs with all vertices pointed are exactly the minimum-edge pseudotriangulations by the cited characterization. Each geometric edge set gives one graph in a fixed indexing.",
+          "definitions": "The sign of the planar determinant tests which side of a segment line a point lies on. Opposite signs on both lines characterize proper crossings. Requiring all neighbors strictly on one side of some line through a vertex is precisely pointedness there.",
+          "hypotheses": "The originating paper explicitly assumes no three points lie on a common line. Injectivity and nonzero determinants impose that convention. No additional vertices enter either graph.",
+          "reviewer": "site-review-qBzgZVVInLcfrJa0wcdd3F_Mukk-PkiS6-yKZMGOFtQ",
+          "scope": "The question and its equality condition concern two counts on the same configuration. They are recorded separately. The last two entries cover the small cases and the extremum across configurations. The description of a triangle as a pseudotriangle illustrates the definition with three one-edge chains.",
+          "source_statement": "For each finite planar point set in general position, is the number of pointed pseudotriangulations at least the number of triangulations on that same set?"
+        },
+        "dependencies": "Use the equivalence of minimum-edge pseudotriangulations and maximal pointed plane graphs in Rote, Santos and Streinu, Theorems 2.5 through 2.7. Finite convex hull vertices are uniquely exposed by linear functionals.",
+        "domains": "Each finite configuration is indexed once by an injective map to real coordinate pairs. Graphs are symmetric irreflexive relations on these fixed indices. The possible relations form a finite set, so Nat.card counts geometric edge sets without a quotient or any label factor.",
+        "evidence": {
+          "audit_sha256": "8cef810b74502e66a0d1d5eaecbf9d4ad8ef3831ccc31754d9b7d4b5451f8368",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d98aea3e865e3eaf25a29bee1c63612659adb6609bdd7d409c1f321cb9678d90"
+        },
+        "nonvacuity": "Any noncollinear three points admit the triangle as their unique maximal graph for both counts. An interior point can occur, for instance at the centroid of a triangle.",
+        "preparer": "site-publication-90ff334e8fec5f059f3a239724c778ab917ed9ab",
+        "reviewer": "site-review-qBzgZVVInLcfrJa0wcdd3F_Mukk-PkiS6-yKZMGOFtQ",
+        "source_sha256": "23d6556224486ef9017d2e4e0a1f8e274580efe7e7416c1f79eadc7afbfbb88a",
+        "target_digest": "bd1a7a7d26a72d1a67c65150b74ee75e12804f5a4da6a7f65e167bbe112aec5a"
+      },
+      "source": {
+        "authors": [
+          "Dana Randall",
+          "Günter Rote",
+          "Francisco Santos",
+          "Jack Snoeyink"
+        ],
+        "locator": "Problem 40, Statement, opening question",
+        "path": "README.md",
+        "prior_credit": "Dana Randall, Günter Rote, Francisco Santos and Jack Snoeyink studied these counts. Snoeyink posed the comparison at the Canadian Conference on Computational Geometry in 2001.",
+        "revision": "90ff334e8fec5f059f3a239724c778ab917ed9ab",
+        "sha256": "23d6556224486ef9017d2e4e0a1f8e274580efe7e7416c1f79eadc7afbfbb88a"
+      },
+      "state": "ready",
+      "target_digest": "bd1a7a7d26a72d1a67c65150b74ee75e12804f5a4da6a7f65e167bbe112aec5a"
     }
   }
 }
