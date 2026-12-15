@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-183430-4924-PointedPseudotriangulationsVersusTriangulations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "bd1a7a7d26a72d1a67c65150b74ee75e12804f5a4da6a7f65e167bbe112aec5a",
+      "source": {
+        "revision": "90ff334e8fec5f059f3a239724c778ab917ed9ab",
+        "path": "README.md",
+        "sha256": "23d6556224486ef9017d2e4e0a1f8e274580efe7e7416c1f79eadc7afbfbb88a",
+        "authors": [
+          "Dana Randall",
+          "Günter Rote",
+          "Francisco Santos",
+          "Jack Snoeyink"
+        ],
+        "locator": "Problem 40, Statement, opening question",
+        "prior_credit": "Dana Randall, Günter Rote, Francisco Santos and Jack Snoeyink studied these counts. Snoeyink posed the comparison at the Canadian Conference on Computational Geometry in 2001."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each finite planar point set in general position, is the number of pointed pseudotriangulations at least the number of triangulations on that same set?",
+          "title": "Counting pointed pseudotriangulations versus triangulations",
+          "value": "The comparison uses the same geometric configuration for both counts, including arbitrary arrangements of interior points."
+        },
+        "zh": {
+          "statement": "对每个一般位置的有限平面点集，其尖伪三角剖分的数量是否至少等于同一点集的三角剖分数量？",
+          "title": "尖伪三角剖分与三角剖分的数量比较",
+          "value": "两种计数在完全相同的点集上进行，包含一般位置下任意多个内部点的排列。"
+        }
+      }
+    }
+  }
 }
