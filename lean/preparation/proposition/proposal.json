@@ -1,0 +1,84 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a planar point set $S$",
+      "id": "set",
+      "lean_fragment": "∀ (n : ℕ) (p : Fin n → Planar40), general40 p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is the number of pointed pseudotriangulations\nalways at least the number of triangulations?",
+      "id": "comparison",
+      "lean_fragment": "count40 (plane40 p) ≤ count40 (pointed40 p)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-90ff334e8fec5f059f3a239724c778ab917ed9ab",
+  "reading": {
+    "en": {
+      "contribution": "The comparison uses the same geometric configuration for both counts, including arbitrary arrangements of interior points.",
+      "credit": "Dana Randall, Günter Rote, Francisco Santos and Jack Snoeyink studied these counts. Snoeyink posed the comparison at the Canadian Conference on Computational Geometry in 2001.",
+      "motivation": "A pointed mesh uses a minimum number of edges. Does this restriction still leave as many choices as a triangulation?",
+      "statement": "For each finite planar point set in general position, is the number of pointed pseudotriangulations at least the number of triangulations on that same set?",
+      "title": "Counting pointed pseudotriangulations versus triangulations"
+    },
+    "zh": {
+      "contribution": "两种计数在完全相同的点集上进行，包含一般位置下任意多个内部点的排列。",
+      "credit": "Dana Randall、Günter Rote、Francisco Santos 和 Jack Snoeyink 研究了这两类剖分的计数。Snoeyink 于 2001 年在加拿大计算几何会议上提出比较问题。",
+      "motivation": "尖伪三角剖分只用最少数量的边。满足这个限制的剖分数能否仍然不少于三角剖分数？",
+      "statement": "对每个一般位置的有限平面点集，其尖伪三角剖分的数量是否至少等于同一点集的三角剖分数量？",
+      "title": "尖伪三角剖分与三角剖分的数量比较"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-183430-4924-PointedPseudotriangulationsVersusTriangulations",
+  "review_scope": {
+    "boundary_cases": "With fewer than three vertices both maximal graphs are unique and all the points are extreme. For a convex polygon every noncrossing graph is pointed. Any point inside the hull prevents the whole configuration from being in convex position.",
+    "correspondence": {
+      "conclusion": "The cardinality of ordinary triangulations is bounded above by that of pointed pseudotriangulations.",
+      "correspondence": "Maximal plane graphs triangulate the original point set. Maximal plane graphs with all vertices pointed are exactly the minimum-edge pseudotriangulations by the cited characterization. Each geometric edge set gives one graph in a fixed indexing.",
+      "definitions": "The sign of the planar determinant tests which side of a segment line a point lies on. Opposite signs on both lines characterize proper crossings. Requiring all neighbors strictly on one side of some line through a vertex is precisely pointedness there.",
+      "hypotheses": "The originating paper explicitly assumes no three points lie on a common line. Injectivity and nonzero determinants impose that convention. No additional vertices enter either graph.",
+      "reviewer": "site-review-qBzgZVVInLcfrJa0wcdd3F_Mukk-PkiS6-yKZMGOFtQ",
+      "scope": "The question and its equality condition concern two counts on the same configuration. They are recorded separately. The last two entries cover the small cases and the extremum across configurations. The description of a triangle as a pseudotriangle illustrates the definition with three one-edge chains.",
+      "source_statement": "For each finite planar point set in general position, is the number of pointed pseudotriangulations at least the number of triangulations on that same set?"
+    },
+    "dependencies": "Use the equivalence of minimum-edge pseudotriangulations and maximal pointed plane graphs in Rote, Santos and Streinu, Theorems 2.5 through 2.7. Finite convex hull vertices are uniquely exposed by linear functionals.",
+    "domains": "Each finite configuration is indexed once by an injective map to real coordinate pairs. Graphs are symmetric irreflexive relations on these fixed indices. The possible relations form a finite set, so Nat.card counts geometric edge sets without a quotient or any label factor.",
+    "nonvacuity": "Any noncollinear three points admit the triangle as their unique maximal graph for both counts. An interior point can occur, for instance at the centroid of a triangle.",
+    "preparer": "site-publication-90ff334e8fec5f059f3a239724c778ab917ed9ab",
+    "reviewer": "site-review-qBzgZVVInLcfrJa0wcdd3F_Mukk-PkiS6-yKZMGOFtQ",
+    "source_sha256": "23d6556224486ef9017d2e4e0a1f8e274580efe7e7416c1f79eadc7afbfbb88a",
+    "target_digest": "bd1a7a7d26a72d1a67c65150b74ee75e12804f5a4da6a7f65e167bbe112aec5a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dana Randall",
+      "Günter Rote",
+      "Francisco Santos",
+      "Jack Snoeyink"
+    ],
+    "locator": "Problem 40, Statement, opening question",
+    "path": "README.md",
+    "prior_credit": "Dana Randall, Günter Rote, Francisco Santos and Jack Snoeyink studied these counts. Snoeyink posed the comparison at the Canadian Conference on Computational Geometry in 2001.",
+    "revision": "90ff334e8fec5f059f3a239724c778ab917ed9ab",
+    "sha256": "23d6556224486ef9017d2e4e0a1f8e274580efe7e7416c1f79eadc7afbfbb88a"
+  },
+  "source_digest": "23d6556224486ef9017d2e4e0a1f8e274580efe7e7416c1f79eadc7afbfbb88a",
+  "sources": {
+    "README.md": {
+      "sha256": "23d6556224486ef9017d2e4e0a1f8e274580efe7e7416c1f79eadc7afbfbb88a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\nimport Mathlib.SetTheory.Cardinal.Finite\n\nabbrev Planar40 := ℝ × ℝ\n\ndef det40 (a b c : Planar40) : ℝ :=\n  (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1)\n\ndef general40 {n : ℕ} (p : Fin n → Planar40) : Prop :=\n  Function.Injective p ∧ ∀ i j k, i ≠ j → j ≠ k → k ≠ i →\n    det40 (p i) (p j) (p k) ≠ 0\n\nabbrev Graph40 (n : ℕ) := Fin n → Fin n → Prop\n\ndef plane40 {n : ℕ} (p : Fin n → Planar40) (e : Graph40 n) : Prop :=\n  (∀ i, ¬ e i i) ∧ (∀ i j, e i j → e j i) ∧\n  ∀ i j k l, e i j → e k l →\n    ¬ (det40 (p i) (p j) (p k) * det40 (p i) (p j) (p l) < 0 ∧\n       det40 (p k) (p l) (p i) * det40 (p k) (p l) (p j) < 0)\n\ndef pointed40 {n : ℕ} (p : Fin n → Planar40) (e : Graph40 n) : Prop :=\n  plane40 p e ∧ ∀ i, ∃ u v : ℝ, ∀ j, e i j →\n    u * (p j).1 + v * (p j).2 < u * (p i).1 + v * (p i).2\n\ndef maximal40 {n : ℕ} (r : Graph40 n → Prop) (e : Graph40 n) : Prop :=\n  r e ∧ ∀ f, r f → (∀ i j, e i j → f i j) → f = e\n\nnoncomputable def count40 {n : ℕ} (r : Graph40 n → Prop) : ℕ :=\n  Nat.card {e : Graph40 n // maximal40 r e}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p : Fin n → Planar40), general40 p →\n    count40 (plane40 p) ≤ count40 (pointed40 p)\n",
+    "state": "preparing",
+    "target_digest": "bd1a7a7d26a72d1a67c65150b74ee75e12804f5a4da6a7f65e167bbe112aec5a"
+  },
+  "target_id": "proposition"
+}
