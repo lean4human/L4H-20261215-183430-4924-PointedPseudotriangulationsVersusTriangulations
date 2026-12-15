@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Empty, singleton and two-point configurations have the same unique maximal graph in both counted classes if in scope. The convex-minimum target starts at three.",
+      "clause": "set",
+      "conclusion": "The two graph counts are taken over one arbitrary general-position point set.",
+      "definitions": "The determinant test excludes crossings. Pointedness places every incident edge in an open half-plane. Maximality is by edge inclusion.",
+      "dependencies": "Lean 4.35.0 elaborated the exact target. The survey characterizes pointed pseudotriangulations by maximal pointed noncrossing graphs.",
+      "hypotheses": "Distinct labels designate distinct points. General position excludes collinear triples, so overlaps or a vertex inside a segment cannot occur.",
+      "nonvacuity": "Convex polygons give admissible finite examples. Lean additionally checked finiteness of the graph type and of its subtype of maximal graphs.",
+      "quantifiers": "The size and planar labels range universally, subject to general position and the stated restrictions for this claim.",
+      "scope_and_credit": "The opening question compares both counts on the same set. General position is injectivity and the absence of collinear triples. A maximal noncrossing straight-line spanning graph gives a triangulation, and Theorem 2.7 of the survey identifies maximal pointed noncrossing graphs with minimum pseudotriangulations. The Lean count is over their edge sets and imposes the same labeling in both classes. https://arxiv.org/pdf/math/0612672v2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty, singleton and two-point configurations have the same unique maximal graph in both counted classes if in scope. The convex-minimum target starts at three.",
+      "clause": "comparison",
+      "conclusion": "The pointed pseudotriangulation count is at least the ordinary triangulation count, including equality.",
+      "definitions": "The determinant test excludes crossings. Pointedness places every incident edge in an open half-plane. Maximality is by edge inclusion.",
+      "dependencies": "Lean 4.35.0 elaborated the exact target. The survey characterizes pointed pseudotriangulations by maximal pointed noncrossing graphs.",
+      "hypotheses": "Distinct labels designate distinct points. General position excludes collinear triples, so overlaps or a vertex inside a segment cannot occur.",
+      "nonvacuity": "Convex polygons give admissible finite examples. Lean additionally checked finiteness of the graph type and of its subtype of maximal graphs.",
+      "quantifiers": "The size and planar labels range universally, subject to general position and the stated restrictions for this claim.",
+      "scope_and_credit": "The opening question compares both counts on the same set. General position is injectivity and the absence of collinear triples. A maximal noncrossing straight-line spanning graph gives a triangulation, and Theorem 2.7 of the survey identifies maximal pointed noncrossing graphs with minimum pseudotriangulations. The Lean count is over their edge sets and imposes the same labeling in both classes. https://arxiv.org/pdf/math/0612672v2",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d98aea3e865e3eaf25a29bee1c63612659adb6609bdd7d409c1f321cb9678d90",
+  "repository": "lean4human/L4H-20261215-183430-4924-PointedPseudotriangulationsVersusTriangulations",
+  "reviewer_operation": "site-review-qBzgZVVInLcfrJa0wcdd3F_Mukk-PkiS6-yKZMGOFtQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening question compares both counts on the same set. General position is injectivity and the absence of collinear triples. A maximal noncrossing straight-line spanning graph gives a triangulation, and Theorem 2.7 of the survey identifies maximal pointed noncrossing graphs with minimum pseudotriangulations. The Lean count is over their edge sets and imposes the same labeling in both classes. https://arxiv.org/pdf/math/0612672v2",
+  "source_digest": "23d6556224486ef9017d2e4e0a1f8e274580efe7e7416c1f79eadc7afbfbb88a",
+  "target_id": "proposition"
+}
